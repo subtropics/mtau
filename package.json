@@ -1,0 +1,30 @@
+{
+  "name": "mtau",
+  "version": "1.0.0",
+  "description": "Monster Energy Tracker (Australia)",
+  "keywords": [
+    "monster"
+  ],
+  "homepage": "https://github.com/subtropics/mtau#readme",
+  "bugs": {
+    "url": "https://github.com/subtropics/mtau/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/subtropics/mtau.git"
+  },
+  "license": "MIT",
+  "author": "Subtropic",
+  "type": "module",
+  "main": "dist/index.ts",
+  "scripts": {
+    "test": "tsc && node dist/index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "axios": "^1.22.0"
+  }
+}
