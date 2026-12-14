@@ -18,7 +18,7 @@
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
-    "test": "tsc && node dist/index.js"
+    "test": "tsc && node test/aggregate.js"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
