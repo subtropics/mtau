@@ -55,7 +55,7 @@ export default {
 
         return request.data.results
             .filter(
-                (result: any) => (identify(result.description) ? true : false), // keep identifiable monsters
+                (result: any) => identify(result.description) !== undefined, // keep identifiable monsters
             )
             .map(
                 (result: any) =>
