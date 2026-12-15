@@ -1,6 +1,5 @@
 import { randomUUID } from "crypto";
-import type { Aggregator } from "../interfaces/aggregator.js";
-import type { Drink } from "../interfaces/drink.js";
+import type { Aggregator, AggregatedDrink } from "../interfaces/aggregator.js";
 import axios, { type AxiosResponse } from "axios";
 
 const API_URI = "https://www.coles.com.au/api/bff/products";
