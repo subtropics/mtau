@@ -23,17 +23,22 @@ function headerBuilder() {
     };
 }
 
-function search(term: string, filterBrand: number | undefined): Promise<AxiosResponse> {
+function search(
+    term: string,
+    filterBrand: number | undefined,
+): Promise<AxiosResponse> {
     return axios.get(`${API_URI}/search`, {
         params: {
-            storeId: STORE_ID,
-            start: 0,
-            sortBy: "salesDescending",
-            filters: filterBrand
-                ? JSON.stringify([{ name: "Brand", values: [filterBrand.toString()] }])
-                : "",
-            excludeAds: true,
             authenticated: false,
+            excludeAds: true,
+            filters: filterBrand
+                ? JSON.stringify([
+                      { name: "Brand", values: [filterBrand.toString()] },
+                  ])
+                : "",
+            sortBy: "salesDescending",
+            start: 0,
+            storeId: STORE_ID,
         },
         headers: headerBuilder(),
     });
