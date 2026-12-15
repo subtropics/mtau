@@ -3,6 +3,7 @@ import type { Aggregator, AggregatedDrink } from "../interfaces/aggregator.js";
 import axios, { type AxiosResponse } from "axios";
 import { identify } from "../helpers/nameHeuristic.js";
 import type { Drink } from "../interfaces/drinks.js";
+import { si2litre } from "../helpers/si2litre.js";
 
 const API_URI = "https://www.coles.com.au/api/bff/products";
 const BRAND = 610191092; // brand id for monster energy
@@ -61,7 +62,7 @@ export default {
                     ({
                         drink: <Drink>identify(result.description),
                         price: result.pricing.now,
-                        volume: result.pricing.now / result.pricing.unit.price, // unit is 1 litre (i don't think it contains a discount)
+                        volume: si2litre(result.size),
                     }) satisfies AggregatedDrink,
             );
     },
