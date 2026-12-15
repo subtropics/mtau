@@ -1,4 +1,10 @@
-import type { Drink } from "./drink.js";
+import type { Drink } from "./drinks.js";
+
+export interface AggregatedDrink {
+    drink: Drink;
+    price: number;
+    volume: number; // in litres
+}
 
 export interface Aggregator {
     /** name of aggregator */
@@ -8,5 +14,5 @@ export interface Aggregator {
     ticker: string;
 
     /** retrieval function */
-    retrieve: () => Promise<Drink[]>;
+    retrieve: () => Promise<AggregatedDrink[]>;
 }
