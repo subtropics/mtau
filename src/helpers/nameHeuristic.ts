@@ -34,6 +34,7 @@ export const DRINK_LIST = [
     { id: Drink.UltraViolet, heur: ["violet"] },
 
     { id: Drink.Ultra, heur: ["ultra"] },
+    { id: Drink.MonsterZero, heur: ["zero"]},
     { id: Drink.Monster, heur: ["green"] },
 ] satisfies DrinkInfo[];
 

@@ -6,6 +6,7 @@ export enum Drink {
     JuiceRioPunch = "juice-rio-punch",
     LandoNorris = "lando-norris",
     Monster = "monster",
+    MonsterZero = "monster-zero",
     Ultra = "ultra",
     UltraBlueHawaiian = "ultra-blue-hawaiian",
     UltraFantasyRubyRed = "ultra-fantasy-ruby-red",
