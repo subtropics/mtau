@@ -34,12 +34,13 @@ export const DRINK_LIST = [
     { id: Drink.UltraViolet, heur: ["violet"] },
 
     { id: Drink.Ultra, heur: ["ultra"] },
-    { id: Drink.MonsterZero, heur: ["zero"]},
+    { id: Drink.MonsterZero, heur: ["zero"] },
     { id: Drink.Monster, heur: ["green"] },
 ] satisfies DrinkInfo[];
 
 export function identify(source: string): Drink | undefined {
     for (let candidate of DRINK_LIST)
         for (let heuristic of candidate.heur)
-            if (source.toLowerCase().includes(heuristic.toLowerCase())) return candidate.id;
+            if (source.toLowerCase().includes(heuristic.toLowerCase()))
+                return candidate.id;
 }
