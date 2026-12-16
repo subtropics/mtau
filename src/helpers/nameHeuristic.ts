@@ -40,7 +40,6 @@ export const DRINK_LIST = [
 ] satisfies DrinkInfo[];
 
 export function identify(source: string): Drink | undefined {
-    console.log(source)
     for (let candidate of DRINK_LIST)
         for (let heuristic of candidate.heur)
             if (source.toLowerCase().includes(heuristic.toLowerCase()))
