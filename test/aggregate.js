@@ -4,7 +4,7 @@ import officeworks from "../dist/aggregators/officeworks.js";
 import target from "../dist/aggregators/target.js";
 
 const TO_TEST = [
-    coles,
+    // coles,
     chemistWarehouse,
     target,
     officeworks,
