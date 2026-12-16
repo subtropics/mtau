@@ -1,12 +1,13 @@
 import coles from "../dist/aggregators/coles.js";
 import chemistWarehouse from "../dist/aggregators/chemistWarehouse.js";
-import officeworks from "../dist/aggregators/officeworks.js"
-import target from "../dist/aggregators/target.js"
+import officeworks from "../dist/aggregators/officeworks.js";
+import target from "../dist/aggregators/target.js";
+
 const TO_TEST = [
     coles,
     chemistWarehouse,
     target,
-    officeworks
+    officeworks,
 ];
 
 for (let candidate of TO_TEST) {

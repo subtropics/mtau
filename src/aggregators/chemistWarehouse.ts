@@ -57,7 +57,10 @@ export default {
                                           ⢀ ⠃⢈
         */
         return (await axios.request(options)).data.results[1].hits
-            .filter((result: any) => result.attributes["cwr-brand"].key == "monster")
+            .filter(
+                (result: any) =>
+                    result.attributes["cwr-brand"].key == "monster",
+            )
             .filter((result: any) => identify(result.name.en) !== undefined)
             .map(
                 (result: any) =>

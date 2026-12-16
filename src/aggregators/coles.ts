@@ -25,20 +25,15 @@ function headerBuilder() {
     };
 }
 
-async function search(
-    term: string,
-    filterBrand: number | undefined,
-): Promise<AxiosResponse> {
+async function search(brand: number): Promise<AxiosResponse> {
     const req = () =>
         axios.get(`${API_URI}/search`, {
             params: {
                 authenticated: false,
                 excludeAds: true,
-                filters: filterBrand
-                    ? JSON.stringify([
-                          { name: "Brand", values: [filterBrand.toString()] },
-                      ])
-                    : "",
+                filters: JSON.stringify([
+                    { name: "Brand", values: [brand.toString()] },
+                ]),
                 sortBy: "salesDescending",
                 start: 0,
                 storeId: STORE_ID,
@@ -61,7 +56,7 @@ export default {
     ticker: "COL",
 
     async retrieve() {
-        const request = await search("energy", BRAND);
+        const request = await search(BRAND);
 
         return request.data.results
             .filter(
