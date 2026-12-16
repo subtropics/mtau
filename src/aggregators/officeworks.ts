@@ -2,7 +2,7 @@ import type { AggregatedDrink, Aggregator } from "../interfaces/aggregator.js";
 import axios from "axios";
 import { identify } from "../helpers/nameHeuristic.js";
 import { Drink } from "../interfaces/drinks.js";
-import { si2litre } from "../helpers/si2litre.js";
+import { si2litreSpecial } from "../helpers/si2litre.js";
 
 // i stole this from the insomnia code generator lmao
 // and i stole the basis of this from chemistWarehouse.ts -lily
@@ -22,7 +22,7 @@ const options = {
         requests: [
             {
                 indexName: "prod-product-wc-bestmatch-personal",
-                params: "facetFilters=[[\"brand:Monster Energy\"]]",
+                params: 'facetFilters=[["brand:Monster Energy"]]',
             },
         ],
     },
@@ -33,20 +33,22 @@ export default {
     ticker: "OFW",
 
     async retrieve() {
-        return (await axios.request(options)).data.results[0].hits
-            .filter(
-                (result: any) =>
-                    result.name.toLowerCase().includes("ml") &&
-                    result.unitsPerPack == 1,
-            )
-            .filter((result: any) => identify(result.name) !== undefined)
-            .map(
-                (result: any) =>
-                    ({
-                        drink: <Drink>identify(result.name),
-                        price: result.price / 100, // price is in cents
-                        volume: si2litre(result.name), // it just works!
-                    }) satisfies AggregatedDrink,
-            );
+        return (
+            (await axios.request(options)).data.results[0].hits
+                // .filter(
+                //     (result: any) =>
+                //         result.name.toLowerCase().includes("ml") &&
+                //         result.unitsPerPack == 1,
+                // )
+                .filter((result: any) => identify(result.name) !== undefined)
+                .map(
+                    (result: any) =>
+                        ({
+                            drink: <Drink>identify(result.name),
+                            price: result.price / 100, // price is in cents
+                            volume: si2litreSpecial(result.name), // it just works!
+                        }) satisfies AggregatedDrink,
+                )
+        );
     },
 } satisfies Aggregator;
