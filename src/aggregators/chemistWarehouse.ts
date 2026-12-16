@@ -19,13 +19,8 @@ const options = {
     data: {
         requests: [
             {
-                indexName: "prod_cwr-cw-au_products_en_query_suggestions",
-                query: "monster",
-                params: "",
-            },
-            {
                 indexName: "prod_cwr-cw-au_products_en",
-                params: "hitsPerPage=3&highlightPreTag=__aa-highlight__&highlightPostTag=__%2Faa-highlight__&query=monster&ruleContexts=%5B%22default%22%5D&clickAnalytics=true&analyticsTags=%5B%22search_box%22%2C%22global_search%22%2C%22suggested_products%22%5D",
+                params: "query=monster",
             },
         ],
     },
@@ -56,7 +51,7 @@ export default {
                                              ⢀                ⠈⠉⠁⠋⠧⠹
                                           ⢀ ⠃⢈
         */
-        return (await axios.request(options)).data.results[1].hits
+        return (await axios.request(options)).data.results[0].hits
             .filter(
                 (result: any) =>
                     result.attributes["cwr-brand"].key == "monster",
