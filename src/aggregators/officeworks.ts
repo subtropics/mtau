@@ -1,7 +1,7 @@
-import axios from "axios";
 import type { AggregatedDrink, Aggregator } from "../interfaces/aggregator.js";
-import { Drink } from "../interfaces/drinks.js";
+import axios from "axios";
 import { identify } from "../helpers/nameHeuristic.js";
+import { Drink } from "../interfaces/drinks.js";
 import { si2litre } from "../helpers/si2litre.js";
 
 // i stole this from the insomnia code generator lmao

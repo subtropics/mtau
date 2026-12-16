@@ -1,8 +1,8 @@
-import { randomUUID } from "crypto";
 import type { Aggregator, AggregatedDrink } from "../interfaces/aggregator.js";
 import axios, { type AxiosResponse } from "axios";
+import { Drink } from "../interfaces/drinks.js";
 import { identify } from "../helpers/nameHeuristic.js";
-import type { Drink } from "../interfaces/drinks.js";
+import { randomUUID } from "crypto";
 import { si2litre } from "../helpers/si2litre.js";
 
 const API_URI = "https://www.coles.com.au/api/bff/products";

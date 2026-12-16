@@ -1,5 +1,5 @@
-import axios from "axios";
 import type { AggregatedDrink, Aggregator } from "../interfaces/aggregator.js";
+import axios from "axios";
 import { Drink } from "../interfaces/drinks.js";
 import { identify } from "../helpers/nameHeuristic.js";
 import { si2litre } from "../helpers/si2litre.js";
