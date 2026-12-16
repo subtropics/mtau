@@ -16,15 +16,18 @@
   "license": "MIT",
   "author": "Subtropic",
   "type": "module",
-  "main": "dist/index.js",
+  "main": "dist/server/index.js",
   "scripts": {
-    "test": "tsc && node test/aggregate.js"
+    "build": "tsc",
+    "test": "npm run build && node test/aggregate.js",
+    "server": "npm run build && node dist/server/index.js"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "axios": "^1.22.0"
+    "axios": "^1.22.0",
+    "fastify": "^5.12.10"
   }
 }
