@@ -2,8 +2,8 @@ import coles from "../dist/aggregators/coles.js";
 import chemistWarehouse from "../dist/aggregators/chemistWarehouse.js";
 import officeworks from "../dist/aggregators/officeworks.js"
 const TO_TEST = [
-    // coles,
-    // chemistWarehouse,
+    coles,
+    chemistWarehouse,
 
     officeworks
 ];
