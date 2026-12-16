@@ -2,7 +2,6 @@
 heuristic system that identifies monster flavours from their names
 */
 
-import { sourceMapsEnabled } from "process";
 import { Drink } from "../interfaces/drinks.js";
 
 interface DrinkInfo {
