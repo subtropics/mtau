@@ -19,7 +19,7 @@ function headerBuilder() {
         // reason coles' security system will 'remember' some headers in order
         // to lock out machines requesting suspiciously. using the uuid here to
         // reduce collisions and such.
-        "Accept-Language": "en-AU;" + randomUUID(),
+        "Accept-Language": "en-AU;" + randomUUID().substring(0, Math.ceil(Math.random() * 36)),
 
         "ocp-apim-subscription-key": SUBSCRIPTION_KEY,
     };
