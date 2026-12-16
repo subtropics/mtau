@@ -25,25 +25,35 @@ function headerBuilder() {
     };
 }
 
-function search(
+async function search(
     term: string,
     filterBrand: number | undefined,
 ): Promise<AxiosResponse> {
-    return axios.get(`${API_URI}/search`, {
-        params: {
-            authenticated: false,
-            excludeAds: true,
-            filters: filterBrand
-                ? JSON.stringify([
-                      { name: "Brand", values: [filterBrand.toString()] },
-                  ])
-                : "",
-            sortBy: "salesDescending",
-            start: 0,
-            storeId: STORE_ID,
-        },
-        headers: headerBuilder(),
-    });
+    const req = () =>
+        axios.get(`${API_URI}/search`, {
+            params: {
+                authenticated: false,
+                excludeAds: true,
+                filters: filterBrand
+                    ? JSON.stringify([
+                          { name: "Brand", values: [filterBrand.toString()] },
+                      ])
+                    : "",
+                sortBy: "salesDescending",
+                start: 0,
+                storeId: STORE_ID,
+            },
+            headers: headerBuilder(),
+        });
+
+    let result = await req();
+
+    while (typeof result.data == "string") {
+        console.log("[Coles] Search failed, retrying...");
+        result = await req();
+    }
+
+    return result;
 }
 
 export default {
