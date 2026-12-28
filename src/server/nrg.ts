@@ -1,0 +1,91 @@
+// goofy json file format
+
+import { binarySearchClosestLTE } from "../helpers/binarySearch.js";
+import { Drink } from "../interfaces/drinks.js";
+import type {
+    AggregatedDrinkByAggregator,
+    AggregatedDrinkByDrink,
+    ParRec,
+} from "../helpers/conciseTypes.js";
+import { readFileSync, writeFileSync, type PathLike } from "fs";
+import type {
+    AggregatedDrink,
+    AggregatorIdentifier,
+} from "../interfaces/aggregator.js";
+
+// https://static.wikia.nocookie.net/henrystickmin/images/c/c1/NrG_Drink.png
+export class NRG {
+    path: PathLike;
+    contents: NRGSample[];
+
+    constructor(file: PathLike) {
+        this.path = file;
+        this.contents = this.readFile();
+    }
+
+    private readFile(): NRGSample[] {
+        let data = readFileSync(this.path);
+        return JSON.parse(data.toString()); // shitty but i like a good bodge
+    }
+
+    private writeFile() {
+        writeFileSync(this.path, JSON.stringify(this.contents));
+    }
+
+    pull(relevantStart: number, relevantEnd: number): NRGPull {
+        let startIndex = binarySearchClosestLTE(
+            this.contents,
+            (elem) => elem.timestamp,
+            relevantStart,
+        );
+
+        let endIndex = binarySearchClosestLTE(
+            this.contents,
+            (elem) => elem.timestamp,
+            relevantEnd,
+        );
+
+        return {
+            start: this.contents[startIndex]!.timestamp,
+            end: this.contents[endIndex]!.timestamp,
+
+            data: this.contents.slice(startIndex, endIndex + 1),
+        };
+    }
+
+    push(sample: NRGSample) {
+        this.contents.push(sample);
+        this.writeFile();
+    }
+}
+
+export function assembleSample(
+    timestamp: number,
+    byAggregator: AggregatedDrinkByAggregator,
+): NRGSample {
+    let byDrink: AggregatedDrinkByDrink = {};
+
+    for (let [aggregate, drinks] of Object.entries(byAggregator)) {
+        for (let drink of drinks) {
+            ((byDrink[drink.drink] ??= {})[<AggregatorIdentifier>aggregate] ??=
+                []).push(drink);
+        }
+    }
+
+    return { timestamp, byAggregator, byDrink };
+}
+
+interface NRGPull {
+    // timestamps
+    start: number;
+    end: number;
+
+    data: NRGSample[];
+}
+
+interface NRGSample {
+    timestamp: number;
+
+    byAggregator: AggregatedDrinkByAggregator;
+    byDrink: AggregatedDrinkByDrink;
+}
