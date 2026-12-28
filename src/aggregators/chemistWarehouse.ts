@@ -1,4 +1,8 @@
-import type { AggregatedDrink, Aggregator } from "../interfaces/aggregator.js";
+import {
+    AggregatorIdentifier,
+    type AggregatedDrink,
+    type Aggregator,
+} from "../interfaces/aggregator.js";
 import axios from "axios";
 import { Drink } from "../interfaces/drinks.js";
 import { identify } from "../helpers/nameHeuristic.js";
@@ -29,6 +33,7 @@ const options = {
 export default {
     name: "Chemist Warehouse",
     ticker: "CWR",
+    id: AggregatorIdentifier.ChemistWarehouse,
 
     async retrieve() {
         /*
