@@ -17,10 +17,12 @@ import type {
 export class NRG {
     path: PathLike;
     contents: NRGSample[];
+    latest: NRGSample | undefined; // latest sample (saves DB searches)
 
     constructor(file: PathLike) {
         this.path = file;
         this.contents = this.readFile();
+        this.latest = this.contents[this.contents.length - 1];
     }
 
     private readFile(): NRGSample[] {
@@ -70,6 +72,8 @@ export class NRG {
     push(sample: NRGSample) {
         this.contents.push(sample);
         this.writeFile();
+
+        this.latest = sample;
     }
 }
 
