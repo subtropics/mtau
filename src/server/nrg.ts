@@ -33,10 +33,13 @@ export class NRG {
     }
 
     pull(relevantStart: number, relevantEnd: number): NRGPull {
-        let startIndex = binarySearchClosestLTE(
-            this.contents,
-            (elem) => elem.timestamp,
-            relevantStart,
+        let startIndex = Math.max(
+            binarySearchClosestLTE(
+                this.contents,
+                (elem) => elem.timestamp,
+                relevantStart,
+            ),
+            0,
         );
 
         let endIndex = binarySearchClosestLTE(
@@ -44,6 +47,17 @@ export class NRG {
             (elem) => elem.timestamp,
             relevantEnd,
         );
+
+        if (endIndex < 0) {
+            // no searchable results
+
+            return {
+                start: 0,
+                end: 0,
+
+                data: [],
+            };
+        }
 
         return {
             start: this.contents[startIndex]!.timestamp,
