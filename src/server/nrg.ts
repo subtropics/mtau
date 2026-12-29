@@ -28,7 +28,7 @@ export class NRG {
         return JSON.parse(data.toString()); // shitty but i like a good bodge
     }
 
-    private writeFile() {
+    writeFile() {
         writeFileSync(this.path, JSON.stringify(this.contents));
     }
 
