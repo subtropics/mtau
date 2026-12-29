@@ -15,7 +15,7 @@ const TO_AGGREGATE = [
     officeworks,
 ];
 
-export async function aggregateAndSave(data: NRG) {
+export async function aggregateAndSave(data: NRG, date: number | undefined) {
     let results = Object.fromEntries(
         await Promise.all(
             TO_AGGREGATE.map(async (aggregator: Aggregator) => [
@@ -25,5 +25,5 @@ export async function aggregateAndSave(data: NRG) {
         ),
     ) satisfies AggregatedDrinkByAggregator;
     
-    data.push(assembleSample(Math.floor(Date.now() / 1000), results));
+    data.push(assembleSample(date ?? Math.floor(Date.now() / 1000), results));
 }
