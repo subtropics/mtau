@@ -19,7 +19,9 @@
   "main": "dist/server/index.js",
   "scripts": {
     "build": "tsc",
-    "test": "npm run build && node test/aggregate.js",
+    "test": "npm run test:aggregate && npm run test:db",
+    "test:aggregate": "npm run build && node test/aggregate.js",
+    "test:db": "npm run build && node test/db.js",
     "server": "npm run build && node dist/server/index.js"
   },
   "devDependencies": {
