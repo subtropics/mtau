@@ -8,14 +8,19 @@ const fastify = Fastify({
 
 await fastify.register(import("@fastify/rate-limit"), {
     keyGenerator: (request) =>
-        <string | false>(CLOUDFLARE && request.headers["CF-Connecting-IP"]) || request.ip,
+        <string | false>(CLOUDFLARE && request.headers["CF-Connecting-IP"]) ||
+        request.ip,
 
-    max: 4096,
+    max: 2048,
     timeWindow: "1 hour",
 });
 
 fastify.register(api, { prefix: "/api" });
 
-fastify.listen({ port: PORT }, () => {
-    console.log("We are on air, folks!");
-});
+try {
+    fastify.listen({ port: PORT }, () => {
+        console.log("We are on air, folks!");
+    });
+} catch (error) {
+    console.error(error);
+}
