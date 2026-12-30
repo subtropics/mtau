@@ -1,4 +1,8 @@
-import type { Aggregator, AggregatedDrink } from "../interfaces/aggregator.js";
+import {
+    type Aggregator,
+    type AggregatedDrink,
+    AggregatorIdentifier,
+} from "../interfaces/aggregator.js";
 import axios, { type AxiosResponse } from "axios";
 import { Drink } from "../interfaces/drinks.js";
 import { identify } from "../helpers/nameHeuristic.js";
@@ -19,7 +23,8 @@ function headerBuilder() {
         // reason coles' security system will 'remember' some headers in order
         // to lock out machines requesting suspiciously. using the uuid here to
         // reduce collisions and such.
-        "Accept-Language": "en-AU;" + randomUUID().substring(0, Math.ceil(Math.random() * 36)),
+        "Accept-Language":
+            "en-AU;" + randomUUID().substring(0, Math.ceil(Math.random() * 36)),
 
         "ocp-apim-subscription-key": SUBSCRIPTION_KEY,
     };
@@ -54,6 +59,7 @@ async function search(brand: number): Promise<AxiosResponse> {
 export default {
     name: "Coles",
     ticker: "COL",
+    id: AggregatorIdentifier.Coles,
 
     async retrieve() {
         const request = await search(BRAND);
