@@ -13,6 +13,15 @@ export interface Aggregator {
     /** funny ticker id for graphs or whatever */
     ticker: string;
 
+    id: AggregatorIdentifier;
+
     /** retrieval function */
     retrieve: () => Promise<AggregatedDrink[]>;
+}
+
+export enum AggregatorIdentifier {
+    Coles = "coles",
+    ChemistWarehouse = "chemistWarehouse",
+    Officeworks = "officeworks",
+    Target = "target",
 }

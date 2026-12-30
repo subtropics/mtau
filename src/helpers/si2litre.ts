@@ -6,7 +6,7 @@ export function si2litre(si: string): number {
 
 export function si2litreSpecial(si: string): number {
     let value = parseInt(<string>si.match(/(\d+)mL/)?.[0]) * 0.001; // what am i looking at
-    let packs = parseInt(<string>si.toLowerCase().match(/\d pack/)?.[0]);
+    let packs = parseInt(<string>si.toLowerCase().match(/(\d+) pack/)?.[0]);
 
     return packs ? value * packs : value;
 }

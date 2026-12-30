@@ -4,7 +4,11 @@
 // shocketh
 // This code has not been checked by the FDA for safe consumption. Continue at your own risk.
 
-import type { Aggregator, AggregatedDrink } from "../interfaces/aggregator.js";
+import {
+    type Aggregator,
+    type AggregatedDrink,
+    AggregatorIdentifier,
+} from "../interfaces/aggregator.js";
 import axios from "axios";
 import { Drink } from "../interfaces/drinks.js";
 import { identify } from "../helpers/nameHeuristic.js";
@@ -13,6 +17,8 @@ import { si2litre } from "../helpers/si2litre.js";
 export default {
     name: "Target",
     ticker: "TRG",
+    id: AggregatorIdentifier.Target,
+
     async retrieve() {
         return (
             await axios.get("https://ac.cnstrc.com/search/Monster%20Energy", {
