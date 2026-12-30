@@ -11,6 +11,7 @@ import officeworks from "../aggregators/officeworks.js";
 import target from "../aggregators/target.js";
 import type { AggregatedDrinkByAggregator } from "../helpers/conciseTypes.js";
 import { db } from "./state.js";
+import { logger } from "./index.js";
 
 const TO_AGGREGATE = [
     // coles,
@@ -37,22 +38,22 @@ export async function checkAggregation() {
     let timestamp = Math.floor(Date.now() / 1000);
 
     if (db.latest === undefined) {
-        console.log("Collecting first sample...");
+        logger.info("Collecting first sample...");
         await aggregateAndSave(db);
-        console.log("Sample collected.");
+        logger.info("Sample collected.");
 
         setTimeout(checkAggregation, checkPeriod * 1000);
     } else {
         let timeDifference = timestamp - db.latest!.timestamp;
 
         if (timeDifference >= checkPeriod) {
-            console.log(
+            logger.info(
                 `Last aggregation done ${Math.floor(timeDifference / 3600)} hours ago. Collecting new sample...`,
             );
 
             await aggregateAndSave(db);
 
-            console.log("Sample collected.");
+            logger.info("Sample collected.");
         }
 
         setTimeout(
@@ -61,7 +62,7 @@ export async function checkAggregation() {
         ); // check in later
     }
 
-    console.log(
+    logger.info(
         `${((db.latest!.timestamp + checkPeriod - timestamp) / 3600).toFixed(2)} hours until next aggregation.`,
     );
 }
