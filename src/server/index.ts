@@ -1,6 +1,7 @@
 import Fastify from "fastify";
 import api from "./api.js";
 import { CLOUDFLARE, PORT } from "./constants.js";
+import { checkAggregation } from "./aggregator.js";
 
 const fastify = Fastify({
     logger: true,
@@ -18,9 +19,11 @@ await fastify.register(import("@fastify/rate-limit"), {
 fastify.register(api, { prefix: "/api" });
 
 try {
-    fastify.listen({ port: PORT }, () => {
-        console.log("We are on air, folks!");
-    });
+    await fastify.listen({ port: PORT });
+    console.log("We are on air, folks!");
+
+    // set up aggregator checks
+    await checkAggregation();
 } catch (error) {
     console.error(error);
 }
