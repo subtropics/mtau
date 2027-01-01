@@ -1,0 +1,24 @@
+import api from "./api.js";
+import { CLOUDFLARE, fastify, logger, PORT } from "./constants.js";
+import { checkAggregation } from "./aggregator.js";
+
+await fastify.register(import("@fastify/rate-limit"), {
+    keyGenerator: (request) =>
+        <string | false>(CLOUDFLARE && request.headers["CF-Connecting-IP"]) ||
+        request.ip,
+
+    max: 2048,
+    timeWindow: "1 hour",
+});
+
+fastify.register(api, { prefix: "/api" });
+
+try {
+    await fastify.listen({ port: PORT });
+    logger.info("We are on air, folks!");
+
+    // set up aggregator checks
+    await checkAggregation();
+} catch (error) {
+    console.error(error);
+}

@@ -1,0 +1,11 @@
+/* global vars */
+:root {
+    --theme-bg: #1f1f2f;
+    --theme-text: #eeeeee;
+}
+
+body {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
