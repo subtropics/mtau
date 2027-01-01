@@ -1,14 +1,7 @@
-import Fastify from "fastify";
 import api from "./api.js";
-import { CLOUDFLARE, PORT } from "./constants.js";
+import { CLOUDFLARE, fastify, logger, PORT } from "./constants.js";
 import { checkAggregation } from "./aggregator.js";
 import { log } from "./state.js";
-
-const fastify = Fastify({
-    logger: true,
-});
-
-export const logger = fastify.log;
 
 await fastify.register(import("@fastify/rate-limit"), {
     keyGenerator: (request) =>

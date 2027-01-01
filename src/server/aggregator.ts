@@ -11,7 +11,7 @@ import officeworks from "../aggregators/officeworks.js";
 import target from "../aggregators/target.js";
 import type { AggregatedDrinkByAggregator } from "../helpers/conciseTypes.js";
 import { db } from "./state.js";
-import { logger } from "./index.js";
+import { logger } from "./constants.js";
 
 const TO_AGGREGATE = [
     // coles,

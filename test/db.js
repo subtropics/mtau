@@ -41,3 +41,5 @@ console.assert(
 console.log("Clearing DB...");
 data.contents = [];
 data.writeFile();
+
+process.exit();
