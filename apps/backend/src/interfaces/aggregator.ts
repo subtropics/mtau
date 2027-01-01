@@ -1,4 +1,4 @@
-import type { Drink } from "./drinks.js";
+import type { AggregatorIdentifier, Drink } from "@mtau/common";
 
 export interface AggregatedDrink {
     drink: Drink;
@@ -7,21 +7,8 @@ export interface AggregatedDrink {
 }
 
 export interface Aggregator {
-    /** name of aggregator */
-    name: string;
-
-    /** funny ticker id for graphs or whatever */
-    ticker: string;
-
     id: AggregatorIdentifier;
 
     /** retrieval function */
     retrieve: () => Promise<AggregatedDrink[]>;
-}
-
-export enum AggregatorIdentifier {
-    Coles = "coles",
-    ChemistWarehouse = "chemistWarehouse",
-    Officeworks = "officeworks",
-    Target = "target",
 }

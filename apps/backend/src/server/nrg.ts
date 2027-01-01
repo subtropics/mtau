@@ -1,17 +1,12 @@
 // goofy json file format
 
 import { binarySearchClosestLTE } from "../helpers/binarySearch.js";
-import { Drink } from "../interfaces/drinks.js";
+import { AggregatorIdentifier } from "@mtau/common";
 import type {
     AggregatedDrinkByAggregator,
     AggregatedDrinkByDrink,
-    ParRec,
 } from "../helpers/conciseTypes.js";
 import { readFileSync, writeFileSync, type PathLike } from "fs";
-import type {
-    AggregatedDrink,
-    AggregatorIdentifier,
-} from "../interfaces/aggregator.js";
 
 // https://static.wikia.nocookie.net/henrystickmin/images/c/c1/NrG_Drink.png
 export class NRG {

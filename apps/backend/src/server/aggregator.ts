@@ -1,10 +1,7 @@
 import type {
     Aggregator,
-    AggregatorIdentifier,
 } from "../interfaces/aggregator.js";
 import { assembleSample, type NRG } from "./nrg.js";
-import type { Drink } from "../interfaces/drinks.js";
-
 import coles from "../aggregators/coles.js";
 import chemistWarehouse from "../aggregators/chemistWarehouse.js";
 import officeworks from "../aggregators/officeworks.js";

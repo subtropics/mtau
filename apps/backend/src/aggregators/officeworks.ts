@@ -1,11 +1,10 @@
 import {
-    AggregatorIdentifier,
-    type AggregatedDrink,
     type Aggregator,
+    type AggregatedDrink,
 } from "../interfaces/aggregator.js";
 import axios from "axios";
+import { AggregatorIdentifier, Drink } from "@mtau/common";
 import { identify } from "../helpers/nameHeuristic.js";
-import { Drink } from "../interfaces/drinks.js";
 import { si2litreSpecial } from "../helpers/si2litre.js";
 
 // i stole this from the insomnia code generator lmao
@@ -33,8 +32,6 @@ const options = {
 };
 
 export default {
-    name: "Officeworks",
-    ticker: "OFW",
     id: AggregatorIdentifier.Officeworks,
 
     async retrieve() {

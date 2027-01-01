@@ -1,10 +1,9 @@
 import {
-    AggregatorIdentifier,
     type AggregatedDrink,
     type Aggregator,
 } from "../interfaces/aggregator.js";
 import axios from "axios";
-import { Drink } from "../interfaces/drinks.js";
+import { AggregatorIdentifier, Drink } from "@mtau/common";
 import { identify } from "../helpers/nameHeuristic.js";
 import { si2litre } from "../helpers/si2litre.js";
 
@@ -31,8 +30,6 @@ const options = {
 };
 
 export default {
-    name: "Chemist Warehouse",
-    ticker: "CWR",
     id: AggregatorIdentifier.ChemistWarehouse,
 
     async retrieve() {

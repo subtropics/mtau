@@ -1,10 +1,9 @@
 import {
     type Aggregator,
     type AggregatedDrink,
-    AggregatorIdentifier,
 } from "../interfaces/aggregator.js";
 import axios, { type AxiosResponse } from "axios";
-import { Drink } from "../interfaces/drinks.js";
+import { AggregatorIdentifier, Drink } from "@mtau/common";
 import { identify } from "../helpers/nameHeuristic.js";
 import { randomUUID } from "crypto";
 import { si2litre } from "../helpers/si2litre.js";
@@ -57,8 +56,6 @@ async function search(brand: number): Promise<AxiosResponse> {
 }
 
 export default {
-    name: "Coles",
-    ticker: "COL",
     id: AggregatorIdentifier.Coles,
 
     async retrieve() {

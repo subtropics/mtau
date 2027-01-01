@@ -7,16 +7,13 @@
 import {
     type Aggregator,
     type AggregatedDrink,
-    AggregatorIdentifier,
 } from "../interfaces/aggregator.js";
 import axios from "axios";
-import { Drink } from "../interfaces/drinks.js";
+import { AggregatorIdentifier, Drink } from "@mtau/common";
 import { identify } from "../helpers/nameHeuristic.js";
 import { si2litre } from "../helpers/si2litre.js";
 
 export default {
-    name: "Target",
-    ticker: "TRG",
     id: AggregatorIdentifier.Target,
 
     async retrieve() {

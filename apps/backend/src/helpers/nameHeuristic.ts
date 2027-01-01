@@ -2,7 +2,7 @@
 heuristic system that identifies monster flavours from their names
 */
 
-import { Drink } from "../interfaces/drinks.js";
+import { Drink } from "@mtau/common";
 
 interface DrinkInfo {
     id: Drink;
