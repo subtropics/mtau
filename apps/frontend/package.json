@@ -12,6 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@astrojs/svelte": "^9.1.7",
+    "@mtau/common": "file:../../packages/common",
+    "astro": "^7.5.2",
+    "svelte": "^5.64.0",
+    "typescript": "^6.0.3"
   }
 }
