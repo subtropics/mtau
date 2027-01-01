@@ -1,7 +1,5 @@
-import type {
-    AggregatedDrink,
-} from "../interfaces/aggregator.js";
-import { AggregatorIdentifier, Drink } from "@mtau/common";
+import { AggregatorIdentifier } from "./aggregators.js"
+import { type AggregatedDrink, Drink } from "./drinks.js";
 
 export type ParRec<K extends string, V> = Partial<Record<K, V>>;
 export type AggregatedDrinkByAggregator = ParRec<

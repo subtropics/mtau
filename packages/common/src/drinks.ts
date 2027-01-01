@@ -18,3 +18,9 @@ export enum Drink {
     UltraVice = "ultra-vice",
     UltraViolet = "ultra-violet",
 }
+
+export interface AggregatedDrink {
+    drink: Drink;
+    price: number;
+    volume: number; // in litres
+}

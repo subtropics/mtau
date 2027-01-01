@@ -1,7 +1,7 @@
 import {
     type Aggregator,
     type AggregatedDrink,
-} from "../interfaces/aggregator.js";
+} from "@mtau/common";
 import axios from "axios";
 import { AggregatorIdentifier, Drink } from "@mtau/common";
 import { identify } from "../helpers/nameHeuristic.js";

@@ -5,7 +5,9 @@ import { AggregatorIdentifier } from "@mtau/common";
 import type {
     AggregatedDrinkByAggregator,
     AggregatedDrinkByDrink,
-} from "../helpers/conciseTypes.js";
+    NRGPull,
+    NRGSample,
+} from "@mtau/common";
 import { readFileSync, writeFileSync, type PathLike } from "fs";
 
 // https://static.wikia.nocookie.net/henrystickmin/images/c/c1/NrG_Drink.png
@@ -86,19 +88,4 @@ export function assembleSample(
     }
 
     return { timestamp, byAggregator, byDrink };
-}
-
-interface NRGPull {
-    // timestamps
-    start: number;
-    end: number;
-
-    data: NRGSample[];
-}
-
-interface NRGSample {
-    timestamp: number;
-
-    byAggregator: AggregatedDrinkByAggregator;
-    byDrink: AggregatedDrinkByDrink;
 }

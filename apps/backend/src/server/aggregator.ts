@@ -1,14 +1,13 @@
-import type {
-    Aggregator,
-} from "../interfaces/aggregator.js";
+import type { Aggregator, AggregatedDrinkByAggregator } from "@mtau/common";
 import { assembleSample, type NRG } from "./nrg.js";
+import { db } from "./state.js";
+import { logger } from "./constants.js";
+
 import coles from "../aggregators/coles.js";
 import chemistWarehouse from "../aggregators/chemistWarehouse.js";
 import officeworks from "../aggregators/officeworks.js";
 import target from "../aggregators/target.js";
-import type { AggregatedDrinkByAggregator } from "../helpers/conciseTypes.js";
-import { db } from "./state.js";
-import { logger } from "./constants.js";
+
 
 const TO_AGGREGATE = [
     // coles,
