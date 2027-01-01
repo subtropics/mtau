@@ -1,5 +1,5 @@
 import type { Aggregator, AggregatedDrinkByAggregator } from "@mtau/common";
-import { assembleSample, type NRG } from "./nrg.js";
+import { assembleSample, type NRG } from "./db.js";
 import { db } from "./state.js";
 import { logger } from "./constants.js";
 

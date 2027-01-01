@@ -5,16 +5,16 @@ import { AggregatorIdentifier } from "@mtau/common";
 import type {
     AggregatedDrinkByAggregator,
     AggregatedDrinkByDrink,
-    NRGPull,
-    NRGSample,
+    DBPull,
+    DBSample,
 } from "@mtau/common";
 import { readFileSync, writeFileSync, type PathLike } from "fs";
 
 // https://static.wikia.nocookie.net/henrystickmin/images/c/c1/NrG_Drink.png
 export class NRG {
     path: PathLike;
-    contents: NRGSample[];
-    latest: NRGSample | undefined; // latest sample (saves DB searches)
+    contents: DBSample[];
+    latest: DBSample | undefined; // latest sample (saves DB searches)
 
     constructor(file: PathLike) {
         this.path = file;
@@ -22,7 +22,7 @@ export class NRG {
         this.latest = this.contents[this.contents.length - 1];
     }
 
-    private readFile(): NRGSample[] {
+    private readFile(): DBSample[] {
         let data = readFileSync(this.path);
         return JSON.parse(data.toString()); // shitty but i like a good bodge
     }
@@ -31,7 +31,7 @@ export class NRG {
         writeFileSync(this.path, JSON.stringify(this.contents));
     }
 
-    pull(relevantStart: number, relevantEnd: number): NRGPull {
+    pull(relevantStart: number, relevantEnd: number): DBPull {
         let startIndex = Math.max(
             binarySearchClosestLTE(
                 this.contents,
@@ -66,7 +66,7 @@ export class NRG {
         };
     }
 
-    push(sample: NRGSample) {
+    push(sample: DBSample) {
         this.contents.push(sample);
         this.writeFile();
 
@@ -77,7 +77,7 @@ export class NRG {
 export function assembleSample(
     timestamp: number,
     byAggregator: AggregatedDrinkByAggregator,
-): NRGSample {
+): DBSample {
     let byDrink: AggregatedDrinkByDrink = {};
 
     for (let [aggregate, drinks] of Object.entries(byAggregator)) {

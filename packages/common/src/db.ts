@@ -1,14 +1,14 @@
 import type { AggregatedDrinkByAggregator, AggregatedDrinkByDrink } from "./conciseTypes.js";
 
-export interface NRGPull {
+export interface DBPull {
     // timestamps
     start: number;
     end: number;
 
-    data: NRGSample[];
+    data: DBSample[];
 }
 
-export interface NRGSample {
+export interface DBSample {
     timestamp: number;
 
     byAggregator: AggregatedDrinkByAggregator;

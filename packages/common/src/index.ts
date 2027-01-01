@@ -11,5 +11,5 @@ export type {
     AggregatedDrinkByDrink,
 } from "./conciseTypes.js";
 
-export type { NRGPull, NRGSample } from "./db.js";
+export type { DBPull, DBSample } from "./db.js";
 export { Drink, type AggregatedDrink } from "./drinks.js";
