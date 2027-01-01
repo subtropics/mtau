@@ -10,8 +10,7 @@ import type {
 } from "@mtau/common";
 import { readFileSync, writeFileSync, type PathLike } from "fs";
 
-// https://static.wikia.nocookie.net/henrystickmin/images/c/c1/NrG_Drink.png
-export class NRG {
+export class DB {
     path: PathLike;
     contents: DBSample[];
     latest: DBSample | undefined; // latest sample (saves DB searches)

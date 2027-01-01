@@ -1,4 +1,4 @@
 import { SAMPLES } from "./constants.js";
-import { NRG } from "./db.js";
+import { DB } from "./db.js";
 
-export const db = new NRG(SAMPLES);
+export const db = new DB(SAMPLES);

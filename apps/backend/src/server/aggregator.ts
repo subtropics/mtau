@@ -1,5 +1,5 @@
 import type { Aggregator, AggregatedDrinkByAggregator } from "@mtau/common";
-import { assembleSample, type NRG } from "./db.js";
+import { assembleSample, type DB } from "./db.js";
 import { db } from "./state.js";
 import { logger } from "./constants.js";
 
@@ -16,7 +16,7 @@ const TO_AGGREGATE = [
     officeworks,
 ];
 
-export async function aggregateAndSave(data: NRG, date?: number) {
+export async function aggregateAndSave(data: DB, date?: number) {
     let results = Object.fromEntries(
         await Promise.all(
             TO_AGGREGATE.map(async (aggregator: Aggregator) => [
