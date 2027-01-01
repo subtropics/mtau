@@ -17,7 +17,7 @@
   "author": "Subtropic",
   "scripts": {
     "build": "npm run common:build && npm run frontend:build && npm run backend:build",
-    "dev": "npm run backend & npm run frontend:dev",
+    "dev": "npm run common:build && npm run backend & npm run frontend:dev",
     "common:build": "npm run --prefix packages/common build",
     "frontend:build": "npm run --prefix apps/frontend build",
     "frontend:dev": "npm run --prefix apps/frontend dev",
