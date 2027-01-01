@@ -15,22 +15,12 @@
   },
   "license": "MIT",
   "author": "Subtropic",
-  "type": "module",
-  "main": "dist/server/index.js",
   "scripts": {
-    "build": "tsc",
-    "test": "npm run test:aggregate && npm run test:db",
-    "test:aggregate": "npm run build && node test/aggregate.js",
-    "test:db": "npm run build && node test/db.js",
-    "server": "npm run build && node dist/server/index.js"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.12",
-    "typescript": "^7.0.2"
-  },
-  "dependencies": {
-    "@fastify/rate-limit": "^11.3.1",
-    "axios": "^1.22.0",
-    "fastify": "^5.12.10"
+    "frontend:dev": "npm run --prefix apps/frontend dev",
+    "frontend:build": "npm run --prefix apps/frontend build",
+    "backend:test": "npm run --prefix apps/backend test",
+    "backend:build": "npm run --prefix apps/backend build",
+    "backend": "npm start --prefix apps/backend",
+    "dev": "npm run backend & npm run frontend:dev"
   }
 }
